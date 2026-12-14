@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ConcenTra Lounge{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="silk top">
+    <div class="brand">
+      <div class="logo">
+        <span>LOGO</span>
+        <img src="{% static 'images/logo.png' %}" alt="ConcenTra Lounge logo" onerror="this.remove()">
+      </div>
+      <div>
+        <div class="name">ConcenTra Lounge</div>
+        <div class="sub">PRIVATE PORTAL</div>
+      </div>
+    </div>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'dashboard' %}" class="active">Lounge</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="ghost">Log out</button>
+        </form>
+      </nav>
+    {% endif %}
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="silk bottom">© {% now "Y" %} ConcenTra Lounge</footer>
+</body>
+</html>

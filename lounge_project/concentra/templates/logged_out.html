@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Signed out · ConcenTra Lounge{% endblock %}
+{% block content %}
+<section class="card narrow center">
+  <h1>You've signed out</h1>
+  <p>Your session has ended.</p>
+  <a class="primary" href="{% url 'login' %}">Sign in again</a>
+</section>
+{% endblock %}

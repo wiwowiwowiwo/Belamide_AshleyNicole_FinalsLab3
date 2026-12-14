@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Lounge · ConcenTra Lounge{% endblock %}
+{% block content %}
+<div class="layout">
+  <aside>
+    <div class="card"><h2>Account</h2><p>{{ user.username }}</p></div>
+    <div class="card"><h2>Last login</h2><p>{{ user.last_login|date:"M d, Y · h:i A" }}</p></div>
+    <div class="card"><h2>Session</h2><p>Active</p></div>
+  </aside>
+
+  <div class="content">
+    <div class="welcome">
+      <h1>Welcome back, {{ user.username }}</h1>
+      <p>Your seat in the lounge is ready.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Lounge board</h2>
+        <p>Members' meet-up this Friday.</p>
+        <p>New reading corner is open.</p>
+      </div>
+      <div class="card">
+        <h2>House rules</h2>
+        <p>Be kind to fellow members.</p>
+        <p>Keep your password private.</p>
+        <p>Log out on shared computers.</p>
+      </div>
+    </div>
+    <div class="band">Make yourself comfortable.</div>
+  </div>
+</div>
+{% endblock %}
